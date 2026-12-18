@@ -1,4 +1,4 @@
-"""Acceptance tests for evaluate.py, used-phone version (17 Dec 2026).
+"""Acceptance tests for evaluate.py (17 Dec 2026).
 
 Config and reference prices are copied here on purpose, so that the weekly price update and
 later config changes do not break the tests.

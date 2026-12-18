@@ -1,4 +1,4 @@
-"""Read the official Bazoš RSS feeds once and send an alert for each BUY-CHECK or NEGOTIATE used-phone listing."""
+"""Read the official Bazoš RSS feeds once and send an alert for each BUY-CHECK or NEGOTIATE listing."""
 import io
 import json
 import os

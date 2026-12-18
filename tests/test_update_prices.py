@@ -33,7 +33,7 @@ def test_prices_dates_and_backup(tmp_path, monkeypatch):
 
 
 def test_facebook_limits(capsys):
-    # Used-phone settings of 17 Dec 2026, copied so later updates do not break the test.
+    # Settings of 17 Dec 2026, copied so later updates do not break the test.
     # The limit leaves out trip and battery, so it is the upper bound for a saved search.
     prices = [("Apple iPhone 15 Pro 256GB", 719), ("Apple iPhone 16 Pro Max 256GB", 725),
               ("Samsung Galaxy S24 Ultra 12/256GB", 584)]

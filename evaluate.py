@@ -1,4 +1,4 @@
-"""Score a USED phone listing (used-phones-deals, copied from phone-deals 17 Dec 2026). Also: `python evaluate.py --paste` for a listing copied by hand."""
+"""Score a phone listing. Also: `python evaluate.py --paste` for a listing copied by hand."""
 import csv
 import html
 import json
