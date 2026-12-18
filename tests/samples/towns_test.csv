@@ -1,0 +1,5 @@
+town,pattern,km_from_home,country
+Hometown,\bhometown,0,SK
+Neartown,\bneartown,30,SK
+Bigcity,\bbigcity,200,SK
+Czechville,\bczechville,300,CZ

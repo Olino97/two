@@ -1,0 +1,12 @@
+colorama==0.4.6
+et_xmlfile==2.0.0
+feedparser==6.0.14
+feedparser-sgmllib==2.1.0
+iniconfig==2.3.1
+openpyxl==3.1.5
+packaging==26.4
+pillow==13.0.0
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+zxing-cpp==3.2.2

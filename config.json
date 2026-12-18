@@ -1,0 +1,39 @@
+{
+  "s_factor": 0.85,
+  "C": 30,
+  "d_pct": 0.01,
+  "F": 0,
+  "r": 0.04,
+  "pi": 50,
+  "warranty_pct": 0.07,
+  "battery_swap_eur": 100,
+  "battery_unknown_eur": 35,
+  "battery_swap_below": 85,
+  "battery_ok_from": 90,
+  "czk_per_eur": 25.0,
+  "max_ref_age_days": 7,
+  "negotiate_band": 0.15,
+  "scam_floor": 0.4,
+  "notify_on": [
+    "BUY-CHECK",
+    "NEGOTIATE"
+  ],
+  "travel_eur_per_km": 0.2,
+  "meet_eur": 10,
+  "alert_radius_km": 35,
+  "min_fetch_minutes": 14,
+  "max_consecutive_errors": 3,
+  "photo_imei": true,
+  "feeds": [
+    {
+      "name": "bazos_sk_mobily",
+      "url": "https://www.bazos.sk/rss.php?rub=mo",
+      "source": "bazos.sk"
+    },
+    {
+      "name": "bazos_cz_mobily",
+      "url": "https://www.bazos.cz/rss.php?rub=mo",
+      "source": "bazos.cz"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+model_key,display_name,storage_gb,ref_eur,ref_url,checked_on,note
+iphone14pro_128,Apple iPhone 14 Pro 128GB,128,,https://swappie.com/sk/iphone/iphone-14-pro/,,Swappie lowest grade (Dobry) and cheapest colour
+iphone14pro_256,Apple iPhone 14 Pro 256GB,256,,https://swappie.com/sk/iphone/iphone-14-pro/,,Swappie lowest grade (Dobry) and cheapest colour
+iphone14promax_128,Apple iPhone 14 Pro Max 128GB,128,,https://swappie.com/sk/iphone/iphone-14-pro-max/,,Swappie lowest grade (Dobry) and cheapest colour
+iphone14promax_256,Apple iPhone 14 Pro Max 256GB,256,,https://swappie.com/sk/iphone/iphone-14-pro-max/,,Swappie lowest grade (Dobry) and cheapest colour
+iphone15pro_128,Apple iPhone 15 Pro 128GB,128,,https://swappie.com/sk/iphone/iphone-15-pro/,,Swappie lowest grade (Dobry) and cheapest colour
+iphone15pro_256,Apple iPhone 15 Pro 256GB,256,,https://swappie.com/sk/iphone/iphone-15-pro/,,Swappie lowest grade (Dobry) and cheapest colour
+iphone15promax_256,Apple iPhone 15 Pro Max 256GB,256,,https://swappie.com/sk/iphone/iphone-15-pro-max/,,Swappie lowest grade (Dobry); 15 Pro Max starts at 256GB
+iphone16pro_128,Apple iPhone 16 Pro 128GB,128,,https://swappie.com/sk/iphone/iphone-16-pro/,,Swappie lowest grade (Dobry) and cheapest colour
+iphone16pro_256,Apple iPhone 16 Pro 256GB,256,,https://swappie.com/sk/iphone/iphone-16-pro/,,Swappie lowest grade (Dobry) and cheapest colour
+iphone16promax_256,Apple iPhone 16 Pro Max 256GB,256,,https://swappie.com/sk/iphone/iphone-16-pro-max/,,Swappie lowest grade (Dobry); 16 Pro Max starts at 256GB
+s24ultra_256,Samsung Galaxy S24 Ultra 12/256GB,256,,https://www.backmarket.sk/sk-sk/p/galaxy-s24-ultra,,Back Market SK lowest price (Swappie has no Samsung)
+s24ultra_512,Samsung Galaxy S24 Ultra 12/512GB,512,,https://www.backmarket.sk/sk-sk/p/galaxy-s24-ultra,,Back Market SK lowest price
+s25ultra_256,Samsung Galaxy S25 Ultra 12/256GB,256,,https://www.backmarket.sk/sk-sk/p/galaxy-s25-ultra,,Back Market SK lowest price; check the URL on the first Monday
+s25ultra_512,Samsung Galaxy S25 Ultra 12/512GB,512,,https://www.backmarket.sk/sk-sk/p/galaxy-s25-ultra,,Back Market SK lowest price; check the URL on the first Monday

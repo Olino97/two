@@ -1,0 +1,24 @@
+# PUBLIC repository. Never commit secrets, data, logs or private notes (see CLAUDE.md, "Public repo rules").
+.env
+.env.*
+!.env.example
+.venv/
+/log/
+/cloud/
+*.enc
+/state.json
+/state.json.tmp
+__pycache__/
+.pytest_cache/
+tracker.xlsx
+*.xlsx
+*.docx
+*.pdf
+ref_prices.bak.csv
+# Private: distances show where home is. The cloud gets it from the TOWNS_CSV secret.
+/towns.csv
+.claude/settings.local.json
+/private/
+/notes/
+PLAN.md
+/_incoming/

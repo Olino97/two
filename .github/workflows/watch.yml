@@ -1,0 +1,66 @@
+name: watch
+
+# PUBLIC repository: run logs are public. Steps print only counts, never listings or secrets.
+# Data (state + logs) lives encrypted in branch "data" (scripts/cloud_data.sh).
+
+on:
+  # Started by cron-job.org. No `schedule` trigger (it did not fire reliably before).
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Only send '[used] test' to Telegram (no feed check)"
+        type: boolean
+        default: false
+      summary_days:
+        description: "Send the summary of the last N days to Telegram instead of checking feeds (0 = no)"
+        type: number
+        default: 0
+
+concurrency: watch
+
+permissions:
+  contents: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      PHONE_DEALS_RUNNER: used
+      PHONE_DEALS_DATA_DIR: cloud
+      TG_TOKEN: ${{ secrets.TG_TOKEN }}
+      TG_CHAT: ${{ secrets.TG_CHAT }}
+      DATA_KEY: ${{ secrets.DATA_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Send a Telegram test (manual only)
+        if: inputs.test
+        run: |
+          test -n "$TG_TOKEN" && test -n "$TG_CHAT"
+          python -c "import notify, sys; sys.exit(0 if notify.send('test') else 1)"
+          echo "Telegram accepted the test message."
+      - name: Private town list
+        # towns.csv shows where home is, so it lives only in the TOWNS_CSV secret.
+        if: ${{ !inputs.test }}
+        run: '[ -z "$TOWNS_CSV" ] || printf "%s\n" "$TOWNS_CSV" > towns.csv'
+        env:
+          TOWNS_CSV: ${{ secrets.TOWNS_CSV }}
+      - name: Load encrypted data
+        id: load
+        if: ${{ !inputs.test }}
+        run: bash scripts/cloud_data.sh load
+      - name: Send summary
+        if: ${{ !inputs.test && inputs.summary_days > 0 }}
+        run: python summary.py --days ${{ inputs.summary_days }} --send
+      - run: pip install --quiet feedparser zxing-cpp==3.2.2 pillow==13.0.0
+        if: ${{ !inputs.test && !(inputs.summary_days > 0) }}
+      - name: Check feeds
+        if: ${{ !inputs.test && !(inputs.summary_days > 0) }}
+        run: python rss_poll.py
+      - name: Save encrypted data
+        # Only after a good load, so a failed load can never overwrite the data.
+        if: ${{ always() && steps.load.outcome == 'success' && !(inputs.summary_days > 0) }}
+        run: bash scripts/cloud_data.sh save
