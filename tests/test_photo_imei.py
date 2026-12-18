@@ -14,9 +14,9 @@ import rss_poll  # noqa: E402
 # Made-up IMEIs with a valid check digit (split so the public-repo secret scan does not flag them).
 IMEI1 = "3500000" + "00000014"
 IMEI2 = "3500000" + "00000022"
-URL_A = "https://mobil.bazos.sk/inzerat/198575738/iphone-15-pro-256gb.php"
-URL_B = "https://mobil.bazos.sk/inzerat/198600001/iphone-15-pro-256gb.php"
-SEED = "https://mobil.bazos.sk/inzerat/198500000/nabijacka.php"
+URL_A = "https://mobil.bazos.sk/inzerat/100000738/iphone-15-pro-256gb.php"
+URL_B = "https://mobil.bazos.sk/inzerat/100000001/iphone-15-pro-256gb.php"
+SEED = "https://mobil.bazos.sk/inzerat/100000000/nabijacka.php"
 START = datetime(2026, 12, 13, 12, 0, tzinfo=timezone.utc)
 CFG = {
     "s_factor": 0.85, "C": 30, "d_pct": 0.01, "F": 0, "r": 0.04, "pi": 50, "warranty_pct": 0.07,
@@ -83,11 +83,11 @@ def img_url(listing_url, n):
 
 def test_p1_photo_urls():
     assert photo_imei.photo_urls(URL_A, 2) == [
-        "https://www.bazos.sk/img/1/738/198575738.jpg",
-        "https://www.bazos.sk/img/2/738/198575738.jpg",
+        "https://www.bazos.sk/img/1/738/100000738.jpg",
+        "https://www.bazos.sk/img/2/738/100000738.jpg",
     ]
-    cz = "https://mobil.bazos.cz/inzerat/227822868/iphone-17.php"
-    assert photo_imei.photo_urls(cz, 1) == ["https://www.bazos.cz/img/1/868/227822868.jpg"]
+    cz = "https://mobil.bazos.cz/inzerat/200000868/iphone-17.php"
+    assert photo_imei.photo_urls(cz, 1) == ["https://www.bazos.cz/img/1/868/200000868.jpg"]
     assert photo_imei.photo_urls("https://example.test/inzerat/4") == []
 
 

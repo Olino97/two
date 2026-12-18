@@ -46,7 +46,7 @@ def imeis_in_text(text):
 
 
 def photo_urls(listing_url, count=MAX_PHOTOS):
-    """https://mobil.bazos.sk/inzerat/198575738/... -> https://www.bazos.sk/img/<n>/738/198575738.jpg"""
+    """https://mobil.bazos.sk/inzerat/100000738/... -> https://www.bazos.sk/img/<n>/738/100000738.jpg"""
     match = re.search(r"/inzerat/(\d+)/", listing_url)
     host = urlparse(listing_url).hostname or ""
     domain = re.search(r"bazos\.(sk|cz)$", host)
