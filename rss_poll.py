@@ -7,6 +7,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import feedparser
 
@@ -95,8 +96,25 @@ def photo_check(res, state, state_path, log_dir, photo_fetch, send, now, run_fla
     return "\n" + photo_imei.alert_lines(imeis, earlier)
 
 
+PRICE_REMINDER = ("<b>🔔🔔 PONDELOK: SPUSTI push_prices.bat 🔔🔔</b>\n\n"
+                  "<b>Zapíš nové ceny (Swappie / Back Market).</b>")
+
+
+def price_reminder(state, state_path, log_dir, send, now):
+    """Once every Monday from 8:00 local time: a bold reminder to type in this week's prices."""
+    local = now.astimezone(ZoneInfo("Europe/Bratislava"))
+    today = local.date().isoformat()
+    if local.weekday() != 0 or local.hour < 8 or state.get("price_reminder") == today:
+        return
+    state["price_reminder"] = today
+    save_state(state, state_path)  # saved first, so it is never sent twice
+    if not send(PRICE_REMINDER, prefix=False, html=True):
+        write_poll_log(log_dir, now, "price reminder could not be sent")
+
+
 def run(cfg, refs, state_path, log_dir, fetch, send, now, photo_fetch=None):
     state = load_state(state_path)
+    price_reminder(state, state_path, log_dir, send, now)
     run_flags = {}
     stats = {"fetched": 0, "new": 0, "evaluated": 0, "alerts": 0}
 

@@ -39,8 +39,9 @@ def describe(error):
     return f"{type(error).__name__} {getattr(error, 'code', '')}".strip()
 
 
-def send(text, prefix=True):
-    """prefix=False leaves out "[laptop]"/"[cloud]", for text meant to be copied as it is."""
+def send(text, prefix=True, html=False):
+    """prefix=False leaves out "[laptop]"/"[cloud]", for text meant to be copied as it is.
+    html=True lets Telegram show <b>bold</b> text."""
     if prefix:
         text = f"[{os.environ.get('PHONE_DEALS_RUNNER') or 'laptop'}] {text}"
     env = read_env()
@@ -53,7 +54,10 @@ def send(text, prefix=True):
         print(f"[DRY-RUN] {text}")
         return True
     try:
-        call_api(token, "sendMessage", {"chat_id": chat, "text": text})
+        params = {"chat_id": chat, "text": text}
+        if html:
+            params["parse_mode"] = "HTML"
+        call_api(token, "sendMessage", params)
         return True
     except Exception as error:
         LOG_PATH.parent.mkdir(parents=True, exist_ok=True)

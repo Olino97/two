@@ -38,7 +38,7 @@ class Poller:
                 raise error
             return status, "application/rss+xml", body
 
-        def send(text, prefix=True):
+        def send(text, prefix=True, html=False):
             self.messages.append(text)
             return True
 
@@ -135,3 +135,17 @@ def test_7_unrelated_item_not_logged(poller):
     assert stats["new"] == 1
     assert stats["evaluated"] == 0
     assert poller.csv() == ""
+
+
+def test_monday_price_reminder_once(poller):
+    # START is Sunday 12:00 UTC; Monday 07:00 UTC = 08:00 in Bratislava.
+    poller.run(0)
+    assert poller.messages == []
+    poller.run(18 * 60 + 30)  # Monday 07:30 local: too early
+    assert poller.messages == []
+    poller.run(19 * 60)       # Monday 08:00 local
+    poller.run(20 * 60)       # later the same Monday: not again
+    assert len(poller.messages) == 1
+    assert poller.messages[0].startswith("<b>") and "push_prices.bat" in poller.messages[0]
+    poller.run(8 * 24 * 60)   # next Monday
+    assert len(poller.messages) == 2
