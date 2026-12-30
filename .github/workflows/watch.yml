@@ -57,6 +57,8 @@ jobs:
         run: python summary.py --days ${{ inputs.summary_days }} --send
       - run: pip install --quiet feedparser zxing-cpp==3.2.2 pillow==13.0.0
         if: ${{ !inputs.test && !(inputs.summary_days > 0) }}
+      - name: One-time step
+        run: python scripts/one_time.py bazos_cz_mobily cloud
       - name: Check feeds
         if: ${{ !inputs.test && !(inputs.summary_days > 0) }}
         run: python rss_poll.py
