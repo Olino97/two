@@ -2,14 +2,14 @@ model_key,display_name,storage_gb,ref_eur,ref_url,checked_on,note
 iphone14pro_128,Apple iPhone 14 Pro 128GB,128,459,https://swappie.com/sk/iphone/iphone-14-pro/,2026-12-30,Swappie lowest grade (Dobry) and cheapest colour
 iphone14pro_256,Apple iPhone 14 Pro 256GB,256,499,https://swappie.com/sk/iphone/iphone-14-pro/,2026-12-30,Swappie lowest grade (Dobry) and cheapest colour
 iphone14promax_128,Apple iPhone 14 Pro Max 128GB,128,479,https://swappie.com/sk/iphone/iphone-14-pro-max/,2026-12-30,Swappie lowest grade (Dobry) and cheapest colour
-iphone14promax_256,Apple iPhone 14 Pro Max 256GB,256,535,https://swappie.com/sk/iphone/iphone-14-pro-max/,2026-12-30,Swappie lowest grade (Dobry) and cheapest colour
+iphone14promax_256,Apple iPhone 14 Pro Max 256GB,256,679,https://swappie.com/sk/iphone/iphone-14-pro-max/,2026-12-30,Swappie lowest grade (Dobry) and cheapest colour
 iphone15pro_128,Apple iPhone 15 Pro 128GB,128,555,https://swappie.com/sk/iphone/iphone-15-pro/,2026-12-30,Swappie lowest grade (Dobry) and cheapest colour
-iphone15pro_256,Apple iPhone 15 Pro 256GB,256,579,https://swappie.com/sk/iphone/iphone-15-pro/,2026-12-30,Swappie lowest grade (Dobry) and cheapest colour
+iphone15pro_256,Apple iPhone 15 Pro 256GB,256,645,https://swappie.com/sk/iphone/iphone-15-pro/,2026-12-30,Swappie lowest grade (Dobry) and cheapest colour
 iphone15promax_256,Apple iPhone 15 Pro Max 256GB,256,609,https://swappie.com/sk/iphone/iphone-15-pro-max/,2026-12-30,Swappie lowest grade (Dobry); 15 Pro Max starts at 256GB
 iphone16pro_128,Apple iPhone 16 Pro 128GB,128,679,https://swappie.com/sk/iphone/iphone-16-pro/,2026-12-30,Swappie lowest grade (Dobry) and cheapest colour
 iphone16pro_256,Apple iPhone 16 Pro 256GB,256,789,https://swappie.com/sk/iphone/iphone-16-pro/,2026-12-30,Swappie lowest grade (Dobry) and cheapest colour
 iphone16promax_256,Apple iPhone 16 Pro Max 256GB,256,719,https://swappie.com/sk/iphone/iphone-16-pro-max/,2026-12-30,Swappie lowest grade (Dobry); 16 Pro Max starts at 256GB
-s24ultra_256,Samsung Galaxy S24 Ultra 12/256GB,256,618,https://www.backmarket.sk/sk-sk/p/galaxy-s24-ultra,2026-12-30,Back Market SK lowest price (Swappie has no Samsung)
-s24ultra_512,Samsung Galaxy S24 Ultra 12/512GB,512,597,https://www.backmarket.sk/sk-sk/p/galaxy-s24-ultra,2026-12-30,Back Market SK lowest price
-s25ultra_256,Samsung Galaxy S25 Ultra 12/256GB,256,731,https://www.backmarket.sk/sk-sk/p/galaxy-s25-ultra,2026-12-21,Back Market SK lowest price; check the URL on the first Monday
-s25ultra_512,Samsung Galaxy S25 Ultra 12/512GB,512,790,https://www.backmarket.sk/sk-sk/p/galaxy-s25-ultra,2026-12-21,Back Market SK lowest price; check the URL on the first Monday
+s24ultra_256,Samsung Galaxy S24 Ultra 12/256GB,256,635,https://www.backmarket.sk/sk-sk/p/galaxy-s24-ultra,2026-12-30,Back Market SK lowest price (Swappie has no Samsung)
+s24ultra_512,Samsung Galaxy S24 Ultra 12/512GB,512,635,https://www.backmarket.sk/sk-sk/p/galaxy-s24-ultra,2026-12-30,Back Market SK lowest price
+s25ultra_256,Samsung Galaxy S25 Ultra 12/256GB,256,755,https://www.backmarket.sk/sk-sk/p/galaxy-s25-ultra,2026-12-30,Back Market SK lowest price; check the URL on the first Monday
+s25ultra_512,Samsung Galaxy S25 Ultra 12/512GB,512,838,https://www.backmarket.sk/sk-sk/p/galaxy-s25-ultra,2026-12-30,Back Market SK lowest price; check the URL on the first Monday
