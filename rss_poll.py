@@ -143,7 +143,8 @@ def run(cfg, refs, state_path, log_dir, fetch, send, now, photo_fetch=None):
             status, content_type, body = fetch(feed["url"])
             # BytesIO: feedparser must never treat the data as a URL and fetch it itself.
             entries = feedparser.parse(io.BytesIO(body)).entries
-            blocked = status in (403, 429) or (not entries and "html" in content_type.lower())
+            # A 5xx page (e.g. 502) is the server failing, not a refusal: it counts as an error.
+            blocked = status in (403, 429) or (status < 500 and not entries and "html" in content_type.lower())
             if not blocked and status >= 400:
                 raise FeedError(f"HTTP {status}")
         except OSError as error:

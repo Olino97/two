@@ -31,12 +31,12 @@ class Poller:
         self.fetches = 0
         self.messages = []
 
-    def run(self, minutes, body=V1, status=200, error=None):
+    def run(self, minutes, body=V1, status=200, error=None, content_type="application/rss+xml"):
         def fetch(url):
             self.fetches += 1
             if error:
                 raise error
-            return status, "application/rss+xml", body
+            return status, content_type, body
 
         def send(text, prefix=True, html=False):
             self.messages.append(text)
@@ -100,6 +100,31 @@ def test_5_blocked_feed_is_disabled(poller):
     poller.run(15)
     assert poller.fetches == 1
     assert len(poller.messages) == 1
+
+
+def test_5b_html_page_is_still_a_block(poller):
+    poller.run(0, b"<html>no</html>", status=200, content_type="text/html")
+    assert poller.state()["disabled"] is True
+    assert poller.messages == ["Feed test_feed disabled – the site said no"]
+
+
+def test_5c_one_502_page_is_not_a_block(poller):
+    # One 502 HTML page must not switch a feed off for good.
+    poller.run(0)
+    poller.run(15, b"", status=502, content_type="text/html")
+    assert poller.state()["disabled"] is False
+    assert poller.state()["errors"] == 1
+    assert poller.messages == []
+    assert poller.run(30, V2)["fetched"] == 1
+    assert poller.state()["errors"] == 0
+
+
+def test_5d_three_502_pages_in_a_row_disable(poller):
+    for minutes in (0, 15, 30):
+        poller.run(minutes, b"", status=502, content_type="text/html")
+    assert poller.state()["disabled"] is True
+    assert len(poller.messages) == 1
+    assert "site said no" not in poller.messages[0]
 
 
 def test_6_three_errors_disable(poller):
